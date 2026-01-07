@@ -325,13 +325,13 @@ impl KafkaClient {
     fn get_api_version(&self, api_key: ApiKey) -> i16 {
         // Use reasonable default versions that are widely supported
         match api_key {
-            ApiKey::Metadata => 9,
+            ApiKey::Metadata => 8,
             ApiKey::Fetch => 11,
             ApiKey::Produce => 8,
             ApiKey::SaslHandshake => 1,
             ApiKey::SaslAuthenticate => 2,
             ApiKey::ApiVersions => 3,
-            ApiKey::ListOffsets => 5,
+            ApiKey::ListOffsets => 4,
             ApiKey::CreateTopics => 5, // v5 supported since Kafka 2.4
             _ => 0,
         }
